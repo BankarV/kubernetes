@@ -1,0 +1,14 @@
+# this is a comment
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+  labels:
+    env: prod
+    type: frontend
+spec:
+  containers:
+    - name: nginx-pod
+      image: nginx
+      ports:
+        - containerPort: 80

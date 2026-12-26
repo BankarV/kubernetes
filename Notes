@@ -1,0 +1,42 @@
+
+Kubernetes Architecture
+
+Control plane
+ETCD --> Key value storage
+Scheduler
+APIserver --> every request comes to the APIserver
+controller manager
+
+worker node
+kubelet -- receives instruction from control plane
+pod -- smallest deployable component
+kubeproxy
+
+https://kubernetes.io/docs/reference/kubectl/quick-reference/
+
+# List contexts
+kubectl config get-contexts
+
+# Create or modify context
+kubectl config set-context
+
+# Switch context
+kubectl config use-context
+
+# Check active context
+kubectl config current-context  
+
+
+##############################################################
+Imparative --> kubectl run nginx
+declarative --> create a config file (json/yaml) --> desired state 
+
+
+main sckeleton:
+apiVersion
+kind
+metadata
+specs
+
+
+kubectl run nginx --image=nginx --dry-run=client -o yaml > pod-new.yaml. --> if you want declarative o/p of imperative command
