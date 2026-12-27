@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+
+# deployment with 3 pods 
+# we expose with svc
+# ip address is cluster wise but as ip is dynamic
+# to access svc from another pod as we were using hostname (hostname is namespace wide)
+# we have to use FQDN to access svc from another namespace

@@ -4,6 +4,8 @@ metadata:
   name: nginx-rs
 spec:
   replicas: 3
+#selector is used in replicaset over replication controller as replicaset can manage pods which are 
+#already created --> with help of match label we can identify the pod ( can be managed by replicaset)
   selector:
     matchLabels:
       app: nginx

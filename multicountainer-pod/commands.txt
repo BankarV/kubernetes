@@ -1,0 +1,24 @@
+cd multicountainer-pod
+k apply -f pod.yaml
+k delete deploy nginx-test
+k get deploy -n=demo
+k delete deploy nginx-demo -n=demo
+k get all -n=demo
+k delete po myapp
+k get pod
+k describe po myapp
+k logs pod myapp
+k logs pod/myapp
+k logs pod/myapp -c init-myservice
+k create deploy nginx-deploy --image nginx --port 80
+k expose deploy nginx-deploy --name myservice --port 80
+k describe pod myapp
+kubectl logs myapp --previous
+kubectl describe pod myapp
+k delete pod myapp
+k log pod/myapp -c init-myservice
+k exec -it myapp -- printenv
+k get pod -w
+k create deploy mydb --image redis --port 80
+k expose deploy mydb --name mydb --port 80
+k get pod 
