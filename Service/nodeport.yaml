@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nodeport-svc
+  labels:
+    env : demo
+spec:
+  type: NodePort
+  ports:
+  - nodePort: 30001
+    port: 80
+    targetPort: 80
+  selector:
+      env: demo
+
+
+# If the cluster is hosted on on-prem or anywhere we can access the node
+# with k get pods  and then k describe po <pod name> you wil find ip eg. Node:             cka-cluster-3-worker/172.18.0.10
+# your service is accesible on 172.18.0.10:300001, but as we are doing is locally we get it at localhost
+
+#KIND runs Kubernetes nodes as Docker containers, which have separate network interfaces from your MacBook. 
+#NodePort exposes a port on the Kubernetes node, but it doesn't automatically expose that port on your MacBook.
+#extraPortMappings maps the Docker container's port to your MacBook's port, 
+#allowing you to access the Kubernetes application using localhost:<port>.

@@ -4,15 +4,18 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx-deployment
+  labels:
+    env: demo
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: nginx
+      env: demo
   template:
     metadata:
       labels:
-        app: nginx
+          env: demo
+      name: nginx
     spec:
       containers:
         - name: nginx
